@@ -1,0 +1,63 @@
+schema_version: 1
+spreadsheet:
+  id_env: "SHEETS_SPREADSHEET_ID"
+  locale: "en_US"
+  arg_separator: ","
+  decimal_separator: "."
+
+safety_guards:
+  forbid_operations: ["updateTable", "uploadXlsxOverwrite"]
+  require_min_data_rows: 1
+  max_shrink_ratio: 0.60
+
+chip_vocabularies:
+  availability:
+    mode: "single"
+    values: ["Yes", "Partial", "No"]
+  qa_flags:
+    mode: "multi"
+    values: ["Gold Standard", "OK", "Low Quality", "Missing Index", "Page Diff", "—"]
+  review_status:
+    mode: "single"
+    values: ["Pending", "False Positive", "Approved", "Needs Fix"]
+
+formula_templates:
+  page_diff: '=IF(AND(ISNUMBER(C{row}){sep} ISNUMBER(D{row})){sep} C{row}-D{row}{sep} "")'
+  qa_rollup: '=IF(COUNTIF(Audit!$A$2:$A{sep} A{row})=0{sep} "—"{sep} IF(COUNTIFS(Audit!$A$2:$A{sep} A{row}{sep} Audit!$F$2:$F{sep} "<0{dec}9")>0{sep} "Low Quality"{sep} "Gold Standard"))'
+
+tabs:
+  - key: "catalog"
+    title: "Catalog"
+    template_tab: "_Template_Catalog"
+    structured_table: true
+    frozen_rows: 1
+    primary_key:
+      source: "cell_str"
+      column: "A"
+    skip_rows_when:
+      formula_in_any_column: ["C"]
+    row_sync_mode: "update_only_matched"
+    columns:
+      A: { name: "Code", owner: "human", type: "str" }
+      B: { name: "Title", owner: "human", type: "str" }
+      C: { name: "Available", owner: "agent_promote_only", type: "chip", vocab: "availability", preserve_values: ["Partial"] }
+      D: { name: "QA Flags", owner: "formula", type: "formula", template: "qa_rollup" }
+
+  - key: "audit"
+    title: "Audit"
+    template_tab: "_Template_Audit"
+    structured_table: true
+    frozen_rows: 1
+    primary_key:
+      source: "hyperlink_drive_key"
+      column: "B"
+    row_sync_mode: "upsert_and_shrink"
+    columns:
+      A: { name: "Code", owner: "agent", type: "str" }
+      B: { name: "Document Link", owner: "formula", type: "hyperlink" }
+      C: { name: "Actual Pages", owner: "agent", type: "int" }
+      D: { name: "Expected Pages", owner: "human", type: "int", pull_back: true }
+      E: { name: "Diff", owner: "formula", type: "formula", template: "page_diff" }
+      F: { name: "Quality Score", owner: "agent", type: "percent_ratio" }
+      G: { name: "Notes", owner: "human_preserve_if_prefixed", prefix: "[HUMAN]", type: "str" }
+      H: { name: "Human Review", owner: "human", type: "chip", vocab: "review_status", pull_back: true }

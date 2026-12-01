@@ -1,0 +1,18 @@
+[
+  {
+    "_pk": "doc_example_001",
+    "A": "DOC-01",
+    "B": "=HYPERLINK(\"https://drive.google.com/file/d/doc_example_001/view\", \"Operations Handbook\")",
+    "C": 120,
+    "F": 0.985,
+    "G": "Auto-verified"
+  },
+  {
+    "_pk": "doc_example_002",
+    "A": "DOC-02",
+    "B": "=HYPERLINK(\"https://drive.google.com/file/d/doc_example_002/view\", \"Safety Manual\")",
+    "C": 64,
+    "F": 0.842,
+    "G": "Low OCR quality detected"
+  }
+]

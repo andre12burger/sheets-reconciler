@@ -1,0 +1,42 @@
+schema_version: 1
+spreadsheet:
+  id_env: "SHEETS_SPREADSHEET_ID"
+  locale: "en_US"
+  arg_separator: ","
+  decimal_separator: "."
+
+safety_guards:
+  forbid_operations: ["updateTable", "uploadXlsxOverwrite"]
+  require_min_data_rows: 1
+  max_shrink_ratio: 0.60
+
+chip_vocabularies:
+  category:
+    mode: "single"
+    values: ["Hardware", "Accessories", "Software"]
+  stock_status:
+    mode: "single"
+    values: ["In Stock", "Low Stock", "Out of Stock"]
+
+formula_templates:
+  total_value: '=IF(AND(ISNUMBER(D{row}){sep} ISNUMBER(E{row})){sep} D{row}*E{row}{sep} "")'
+
+tabs:
+  - key: "inventory"
+    title: "Inventory"
+    template_tab: "_Template_Inventory"
+    structured_table: true
+    frozen_rows: 1
+    primary_key:
+      source: "cell_str"
+      column: "A"
+    row_sync_mode: "upsert_and_shrink"
+    columns:
+      A: { name: "SKU", owner: "agent", type: "str" }
+      B: { name: "Product Name", owner: "agent", type: "str" }
+      C: { name: "Category", owner: "agent", type: "chip", vocab: "category" }
+      D: { name: "Quantity", owner: "agent", type: "int" }
+      E: { name: "Unit Price", owner: "agent", type: "float" }
+      F: { name: "Total Value", owner: "formula", type: "formula", template: "total_value" }
+      G: { name: "Stock Status", owner: "agent", type: "chip", vocab: "stock_status" }
+      H: { name: "Warehouse Notes", owner: "human", type: "str", pull_back: true }

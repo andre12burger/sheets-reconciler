@@ -1,0 +1,30 @@
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+service_account*.json
+*.pem
+*.key
+
+# Python & tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local runtime artifacts
+*.human_overrides.json
+*.tmp
+.DS_Store
+Thumbs.db

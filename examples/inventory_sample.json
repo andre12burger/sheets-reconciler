@@ -1,0 +1,29 @@
+[
+  {
+    "_pk": "SKU-1001",
+    "A": "SKU-1001",
+    "B": "Mechanical Keyboard",
+    "C": "Hardware",
+    "D": 42,
+    "E": 129.99,
+    "G": "In Stock"
+  },
+  {
+    "_pk": "SKU-1002",
+    "A": "SKU-1002",
+    "B": "USB-C Dock",
+    "C": "Accessories",
+    "D": 5,
+    "E": 79.5,
+    "G": "Low Stock"
+  },
+  {
+    "_pk": "SKU-1003",
+    "A": "SKU-1003",
+    "B": "Monitoring License",
+    "C": "Software",
+    "D": 0,
+    "E": 49.0,
+    "G": "Out of Stock"
+  }
+]
